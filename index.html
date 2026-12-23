@@ -6,18 +6,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="title" content="Riya Suryajeet Londhe | Psychologist">
+    <meta name="title" content="SR Elite Child Development & Therapy Center | Riya Suryajeet Londhe">
     <meta name="description"
-        content="Compassionate psychological support, therapy, and coaching for children, teens, and adults.">
+        content="Compassionate child development, play therapy, parenting coaching, and psychological support for children, teens, and adults in Baramati.">
     <meta name="author" content="Riya Suryajeet Londhe">
 
-    <title>Riya Suryajeet Londhe | Psychology & Wellness </title>
+    <title>SR Elite Child Development &amp; Therapy Center | Riya Suryajeet Londhe</title>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Quicksand (warm rounded headings) + Nunito (friendly readable body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Quicksand:wght@500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Icons -->
@@ -35,123 +35,400 @@
 
 <body>
 
+    <!-- Mobile nav backdrop -->
+    <div class="nav__backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+    <!--==================== HEADER ====================-->
     <header id="header" class="header">
         <div class="container">
-            <nav class="nav">
-                <!-- Brand Logo -->
-                <a href="/" class="nav__brand">
-                    <!-- Add your logo image here -->
-                    <img src="assets/img/logo.png" alt="SR" class="nav__logo-img">
-                    SR Elite <span> Clinics</span>
+            <nav class="nav" aria-label="Primary navigation">
+                <a href="#hero" class="nav__brand" aria-label="SR Elite Child Development and Therapy Center Home">
+                    <img src="assets/img/logo.png" alt="SR Elite Child Development Centre logo" class="nav__logo-img">
+                    <div class="nav__brand-text">
+                        <span class="nav__brand-name">SR Elite</span>
+                        <span class="nav__brand-sub">Child Development &amp; Therapy</span>
+                    </div>
                 </a>
 
-                <!-- Navigation Menu -->
                 <div class="nav__menu" id="nav-menu">
                     <ul class="nav__list">
-                        <li class="nav__item"><a href="#hero" class="nav__link">Home</a></li>
+                        <li class="nav__item"><a href="#hero" class="nav__link active-link">Home</a></li>
                         <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-
-                        <!-- New Founders Link added here -->
+                        <li class="nav__item"><a href="#services" class="nav__link">Programs</a></li>
                         <li class="nav__item"><a href="#team" class="nav__link">Founders</a></li>
-
-                        <li class="nav__item"><a href="#services" class="nav__link">Therapy</a></li>
                         <li class="nav__item"><a href="#testimonials" class="nav__link">Stories</a></li>
-
-                        <!-- New Location Link added here -->
-                        <li class="nav__item"><a href="#location" class="nav__link">Location</a></li>
-
-                        <li class="nav__item"><a href="#contact" class="nav__link">Book Session</a></li>
+                        <li class="nav__item"><a href="#location" class="nav__link">Visit</a></li>
+                        <li class="nav__item nav__item--cta">
+                            <a href="#contact" class="btn btn--coral btn--sm">
+                                <i class="ri-calendar-heart-line"></i> Book Session
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
-                <!-- Mobile Menu Toggle -->
-                <div class="nav__toggle">
-                    <i id="nav-toggle" class="ri-menu-3-line"></i>
-                </div>
+                <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+                    aria-controls="nav-menu" aria-expanded="false">
+                    <i class="ri-menu-3-line" id="nav-toggle-icon"></i>
+                </button>
             </nav>
         </div>
     </header>
 
-    <section id="hero" class="hero-banner">
-        <div class="container hero-banner__container">
-            <div class="hero-banner__image-box">
-                <img src="assets/img/riya-hero.png" alt="Riya Suryajeet Londhe - Psychologist" class="hero-banner__img">
-            </div>
+    <!--==================== HERO ====================-->
+    <section id="hero" class="hero">
+        <!-- Soft decorative shapes matching the logo palette -->
+        <div class="hero__blob hero__blob--mint" aria-hidden="true"></div>
+        <div class="hero__blob hero__blob--peach" aria-hidden="true"></div>
+        <div class="hero__blob hero__blob--sun" aria-hidden="true"></div>
 
-            <div class="hero-banner__content">
-                <!-- Updated Title with distinct spans for styling -->
-                <h1 class="hero-banner__title">
-                    Welcome to <br>
-                    <span class="hero-banner__brand">SR Elite</span> <br>
-                    <span class="hero-banner__sub-brand">Child Development & Therapy Center</span>
+        <!-- Subtle floating brand stars -->
+        <svg class="hero__sparkle hero__sparkle--1" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 2L21.8 13.2L33 17L21.8 20.8L18 32L14.2 20.8L3 17L14.2 13.2L18 2Z" fill="#E6B95E" />
+        </svg>
+        <svg class="hero__sparkle hero__sparkle--2" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#DE7E61" opacity="0.55" />
+        </svg>
+
+        <div class="container hero__container">
+            <div class="hero__content reveal">
+                <div class="hero__badge">
+                    <i class="ri-sparkling-2-fill" aria-hidden="true"></i>
+                    <span>SR Elite Child Development &amp; Therapy Center</span>
+                </div>
+
+                <h1 class="hero__title">
+                    Nurturing Little Minds,
+                    <span class="hero__title-accent">
+                        Growing Bright Futures.
+                        <svg class="hero__underline" viewBox="0 0 280 14" fill="none" preserveAspectRatio="none"
+                            aria-hidden="true">
+                            <path d="M4 10C72 3 196 2 276 9" stroke="#E6B95E" stroke-width="5"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
                 </h1>
 
-                <h2 class="hero-banner__subtitle">It's my goal to create a comfortable, safe environment, where we'll
-                    work to achieve the goal together.</h2>
+                <p class="hero__subtitle">
+                    It's my goal to create a comfortable, safe environment, where we'll work to achieve the goal
+                    together.
+                </p>
 
-                <p class="hero-banner__text">
+                <p class="hero__text">
                     I am a certified specialist in the branch of psychology concerned with the assessment and treatment
                     of mental health and behavioral problems. My passion is providing a safe, non-judgmental space for
                     emotional healing and personal growth.
                 </p>
 
-                <div class="hero-banner__signature">
-                    <i class="ri-psychotherapy-line hero-banner__icon"></i>
-                    <p class="hero-banner__name">RIYA SURYAJEET LONDHE <span>Psychologist</span></p>
+                <div class="hero__actions">
+                    <a href="#contact" class="btn btn--coral">
+                        <i class="ri-calendar-check-line"></i> Book a Consultation
+                    </a>
+                    <a href="#services" class="btn btn--outline">
+                        Explore Therapies <i class="ri-arrow-right-line"></i>
+                    </a>
+                </div>
+
+                <div class="hero__trust">
+                    <div class="hero__trust-item">
+                        <span class="hero__trust-icon hero__trust-icon--coral"><i class="ri-bear-smile-line"></i></span>
+                        <span>Child-Friendly Space</span>
+                    </div>
+                    <div class="hero__trust-item">
+                        <span class="hero__trust-icon hero__trust-icon--teal"><i class="ri-shield-check-line"></i></span>
+                        <span>Certified Psychologist</span>
+                    </div>
+                    <div class="hero__trust-item">
+                        <span class="hero__trust-icon hero__trust-icon--sun"><i class="ri-parent-line"></i></span>
+                        <span>Parent Partnership</span>
+                    </div>
                 </div>
             </div>
+
+            <div class="hero__visual reveal">
+                <div class="hero__photo-frame">
+                    <div class="hero__photo-backing hero__photo-backing--teal" aria-hidden="true"></div>
+                    <div class="hero__photo-backing hero__photo-backing--peach" aria-hidden="true"></div>
+                    <div class="hero__photo-inner">
+                        <img src="assets/img/riya-hero.png" alt="Riya Suryajeet Londhe, Psychologist at SR Elite"
+                            class="hero__img">
+                    </div>
+
+                    <!-- Floating info chips positioned safely outside the face area -->
+                    <div class="hero__chip hero__chip--top">
+                        <span class="hero__chip-icon hero__chip-icon--coral"><i class="ri-heart-3-fill"></i></span>
+                        <div>
+                            <strong>Warm &amp; Safe</strong>
+                            <span>Playful, calm care</span>
+                        </div>
+                    </div>
+
+                    <div class="hero__chip hero__chip--bottom">
+                        <span class="hero__chip-icon hero__chip-icon--teal"><i class="ri-psychotherapy-line"></i></span>
+                        <div>
+                            <strong>Riya Suryajeet Londhe</strong>
+                            <span>Psychologist &amp; Founder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soft curved wave divider into warm white -->
+        <div class="wave-divider wave-divider--hero" aria-hidden="true">
+            <svg viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+                <path d="M0,40 C240,88 480,0 720,42 C960,84 1200,8 1440,44 L1440,80 L0,80 Z" fill="#FFFDF9" />
+            </svg>
         </div>
     </section>
 
     <main class="main">
 
+        <!--==================== WHO WE SUPPORT PILLARS ====================-->
+        <section class="pillars" aria-label="Who we support">
+            <div class="container">
+                <div class="pillars__grid">
+                    <div class="pillar-card pillar-card--peach reveal">
+                        <div class="pillar-card__icon"><i class="ri-emotion-happy-line"></i></div>
+                        <h2 class="pillar-card__title">Early Years &amp; Kids</h2>
+                        <p class="pillar-card__desc">Play-based emotional growth &amp; gentle behavior support</p>
+                    </div>
+                    <div class="pillar-card pillar-card--lavender reveal">
+                        <div class="pillar-card__icon"><i class="ri-book-open-line"></i></div>
+                        <h2 class="pillar-card__title">Teens &amp; Students</h2>
+                        <p class="pillar-card__desc">Academic stress, confidence &amp; healthy coping habits</p>
+                    </div>
+                    <div class="pillar-card pillar-card--teal reveal">
+                        <div class="pillar-card__icon"><i class="ri-home-heart-line"></i></div>
+                        <h2 class="pillar-card__title">Parents &amp; Families</h2>
+                        <p class="pillar-card__desc">Positive parenting guidance &amp; stronger family bonds</p>
+                    </div>
+                    <div class="pillar-card pillar-card--sun reveal">
+                        <div class="pillar-card__icon"><i class="ri-sun-line"></i></div>
+                        <h2 class="pillar-card__title">Adults &amp; Wellness</h2>
+                        <p class="pillar-card__desc">Anxiety relief, burnout recovery &amp; life transitions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--==================== ABOUT & AREAS OF FOCUS ====================-->
         <section id="about" class="section about">
             <div class="container">
-                <div class="section__header">
+                <div class="section__header reveal">
+                    <span class="section__eyebrow section__eyebrow--teal">
+                        <i class="ri-heart-pulse-line"></i> Meet Your Psychologist
+                    </span>
                     <h2 class="section__title">Meet Riya</h2>
-                    <span class="section__subtitle">Clinical Psychologist & Wellness Guide</span>
+                    <p class="section__subtitle">Clinical Psychologist &amp; Wellness Guide</p>
                 </div>
 
-                <div class="d-grid about__wrapper">
-                    <div class="about__content">
+                <div class="about__wrapper">
+                    <div class="about__content reveal">
                         <h3 class="about__title">Dedicated to Mental Health and Emotional Resilience.</h3>
                         <p class="about__description">I am a passionate psychologist committed to helping individuals of
                             all ages overcome hurdles and unlock their true potential.</p>
                         <p class="about__description">By combining clinical expertise with genuine empathy, I work
                             collaboratively with clients to build coping skills, reframe negative thoughts, and foster
                             lasting behavioral change.</p>
-                        <p class="about__description">From early childhood development to adult life transitions, every
-                            mind deserves care, patience, and understanding.</p>
 
-                        <a href="#services" class="btn btn--primary">How I Can Help</a>
+                        <blockquote class="about__quote">
+                            <i class="ri-double-quotes-l" aria-hidden="true"></i>
+                            <p>From early childhood development to adult life transitions, every mind deserves care,
+                                patience, and understanding.</p>
+                        </blockquote>
+
+                        <a href="#services" class="btn btn--teal">
+                            How I Can Help <i class="ri-arrow-right-line"></i>
+                        </a>
                     </div>
 
-                    <div class="skills">
-                        <h3 class="skills__title">✨ Areas of Focus</h3>
-                        <div class="skills__wrapper">
-                            <div class="skills__content">
-                                <h4 class="skills__subtitle">👶 For Kids & Teens</h4>
-                                <ul class="skills__list">
-                                    <li class="skills__item"><i class="ri-arrow-right-s-fill"></i> Emotional Regulation
-                                    </li>
-                                    <li class="skills__item"><i class="ri-arrow-right-s-fill"></i> Academic Stress &
-                                        Anxiety</li>
-                                    <li class="skills__item"><i class="ri-arrow-right-s-fill"></i> Behavioral
-                                        Modifications</li>
+                    <div class="focus-panel reveal">
+                        <div class="focus-panel__header">
+                            <span class="focus-panel__badge"><i class="ri-sparkling-fill"></i> Areas of Focus</span>
+                            <h3 class="focus-panel__heading">Gentle Support for Every Stage</h3>
+                        </div>
+
+                        <div class="focus-cards">
+                            <div class="focus-card focus-card--peach">
+                                <div class="focus-card__top">
+                                    <div class="focus-card__icon"><i class="ri-user-smile-line"></i></div>
+                                    <h4 class="focus-card__title">For Kids &amp; Teens</h4>
+                                </div>
+                                <ul class="focus-card__list">
+                                    <li><i class="ri-checkbox-circle-fill"></i> Emotional Regulation</li>
+                                    <li><i class="ri-checkbox-circle-fill"></i> Academic Stress &amp; Anxiety</li>
+                                    <li><i class="ri-checkbox-circle-fill"></i> Behavioral Modifications</li>
                                 </ul>
                             </div>
-                            <div class="skills__content">
-                                <h4 class="skills__subtitle">👩 For Adults & Parents</h4>
-                                <ul class="skills__list">
-                                    <li class="skills__item"><i class="ri-arrow-right-s-fill"></i> Anxiety & Depression
-                                    </li>
-                                    <li class="skills__item"><i class="ri-arrow-right-s-fill"></i> Life Transitions &
-                                        Burnout</li>
-                                    <li class="skills__item"><i class="ri-arrow-right-s-fill"></i> Positive Parenting
-                                        Skills</li>
+
+                            <div class="focus-card focus-card--teal">
+                                <div class="focus-card__top">
+                                    <div class="focus-card__icon"><i class="ri-parent-fill"></i></div>
+                                    <h4 class="focus-card__title">For Adults &amp; Parents</h4>
+                                </div>
+                                <ul class="focus-card__list">
+                                    <li><i class="ri-checkbox-circle-fill"></i> Anxiety &amp; Depression</li>
+                                    <li><i class="ri-checkbox-circle-fill"></i> Life Transitions &amp; Burnout</li>
+                                    <li><i class="ri-checkbox-circle-fill"></i> Positive Parenting Skills</li>
                                 </ul>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--==================== SERVICES / PROGRAMS ====================-->
+        <section id="services" class="section services">
+            <div class="wave-divider wave-divider--top" aria-hidden="true">
+                <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none">
+                    <path d="M0,32 C320,70 640,-4 960,34 C1200,60 1340,18 1440,26 L1440,0 L0,0 Z" fill="#FFFDF9" />
+                </svg>
+            </div>
+
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__eyebrow section__eyebrow--coral">
+                        <i class="ri-puzzle-2-line"></i> Tailored Programs
+                    </span>
+                    <h2 class="section__title">Therapeutic Services</h2>
+                    <p class="section__subtitle">Thoughtful, evidence-based care for every stage of life</p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="filter-tabs reveal" role="tablist" aria-label="Filter therapy programs">
+                    <button type="button" class="filter-tab is-active" data-filter="all" role="tab"
+                        aria-selected="true">All Programs</button>
+                    <button type="button" class="filter-tab" data-filter="kids" role="tab" aria-selected="false">Kids
+                        &amp; Play</button>
+                    <button type="button" class="filter-tab" data-filter="family" role="tab"
+                        aria-selected="false">Parents &amp; Family</button>
+                    <button type="button" class="filter-tab" data-filter="adults" role="tab"
+                        aria-selected="false">Adults &amp; Mind</button>
+                </div>
+
+                <div class="services__grid" id="services-grid">
+                    <article class="service-card service-card--coral reveal" data-category="kids">
+                        <div class="service-card__head">
+                            <div class="service-card__icon"><i class="ri-user-smile-fill"></i></div>
+                            <span class="service-card__tag">Kids &amp; Play</span>
+                        </div>
+                        <h3 class="service-card__title">Child &amp; Play Therapy</h3>
+                        <p class="service-card__desc">A gentle, engaging approach helping children express emotions,
+                            process trauma, and learn self-regulation through guided play.</p>
+                        <a href="#contact" class="service-card__link">
+                            Book this session <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card service-card--teal reveal" data-category="kids family">
+                        <div class="service-card__head">
+                            <div class="service-card__icon"><i class="ri-mind-map"></i></div>
+                            <span class="service-card__tag">Children &amp; Teens</span>
+                        </div>
+                        <h3 class="service-card__title">Behavior Specialization</h3>
+                        <p class="service-card__desc">Targeted interventions and specialized plans to address complex
+                            behavioral issues in children, adolescents, and neurodivergent individuals.</p>
+                        <a href="#contact" class="service-card__link">
+                            Book this session <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card service-card--sun reveal" data-category="family">
+                        <div class="service-card__head">
+                            <div class="service-card__icon"><i class="ri-parent-fill"></i></div>
+                            <span class="service-card__tag">For Parents</span>
+                        </div>
+                        <h3 class="service-card__title">Parenting Coaching</h3>
+                        <p class="service-card__desc">Empowering parents with effective, communication-based strategies
+                            to navigate behavioral challenges and build stronger family bonds.</p>
+                        <a href="#contact" class="service-card__link">
+                            Book this session <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card service-card--lavender reveal" data-category="adults">
+                        <div class="service-card__head">
+                            <div class="service-card__icon"><i class="fa-solid fa-brain"></i></div>
+                            <span class="service-card__tag">Adults</span>
+                        </div>
+                        <h3 class="service-card__title">Adult Psychotherapy</h3>
+                        <p class="service-card__desc">One-on-one sessions addressing depression, trauma, career stress,
+                            and relationship issues to restore mental clarity and peace.</p>
+                        <a href="#contact" class="service-card__link">
+                            Book this session <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card service-card--teal reveal" data-category="adults kids">
+                        <div class="service-card__head">
+                            <div class="service-card__icon"><i class="ri-leaf-fill"></i></div>
+                            <span class="service-card__tag">All Ages</span>
+                        </div>
+                        <h3 class="service-card__title">Anxiety Management</h3>
+                        <p class="service-card__desc">Learn grounding techniques and cognitive restructuring to overcome
+                            panic attacks, social anxiety, and generalized stress.</p>
+                        <a href="#contact" class="service-card__link">
+                            Book this session <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card service-card--coral reveal" data-category="family">
+                        <div class="service-card__head">
+                            <div class="service-card__icon"><i class="ri-group-fill"></i></div>
+                            <span class="service-card__tag">Families &amp; Couples</span>
+                        </div>
+                        <h3 class="service-card__title">Couples &amp; Family Therapy</h3>
+                        <p class="service-card__desc">Facilitating healthy dialogue and conflict resolution to rebuild
+                            trust and intimacy within relationships.</p>
+                        <a href="#contact" class="service-card__link">
+                            Book this session <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!--==================== FIRST VISIT JOURNEY ====================-->
+        <section id="approach" class="section journey">
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__eyebrow section__eyebrow--sun">
+                        <i class="ri-footprint-line"></i> How It Works
+                    </span>
+                    <h2 class="section__title">A Gentle Three-Step Journey</h2>
+                    <p class="section__subtitle">Simple, reassuring steps from your first hello to lasting progress</p>
+                </div>
+
+                <div class="journey__grid">
+                    <div class="journey-step reveal">
+                        <span class="journey-step__num journey-step__num--coral">01</span>
+                        <div class="journey-step__icon journey-step__icon--coral">
+                            <i class="ri-chat-smile-3-line"></i>
+                        </div>
+                        <h3 class="journey-step__title">Warm Hello</h3>
+                        <p class="journey-step__desc">Reach out via WhatsApp or our booking form to share your concerns
+                            in a completely private, welcoming space.</p>
+                    </div>
+
+                    <div class="journey-step reveal">
+                        <span class="journey-step__num journey-step__num--teal">02</span>
+                        <div class="journey-step__icon journey-step__icon--teal">
+                            <i class="ri-seedling-line"></i>
+                        </div>
+                        <h3 class="journey-step__title">Play &amp; Understand</h3>
+                        <p class="journey-step__desc">A relaxed, pressure-free session to listen carefully, build trust,
+                            and understand unique strengths and needs.</p>
+                    </div>
+
+                    <div class="journey-step reveal">
+                        <span class="journey-step__num journey-step__num--sun">03</span>
+                        <div class="journey-step__icon journey-step__icon--sun">
+                            <i class="ri-star-smile-line"></i>
+                        </div>
+                        <h3 class="journey-step__title">Grow Together</h3>
+                        <p class="journey-step__desc">Follow a personalized plan with practical strategies you can use
+                            confidently at home, school, and everyday life.</p>
                     </div>
                 </div>
             </div>
@@ -160,286 +437,281 @@
         <!--==================== FOUNDERS TEAM ====================-->
         <section id="team" class="section team">
             <div class="container">
-                <div class="section__header">
+                <div class="section__header reveal">
+                    <span class="section__eyebrow section__eyebrow--teal">
+                        <i class="ri-team-line"></i> Caring Leadership
+                    </span>
                     <h2 class="section__title">Meet Our Founders</h2>
-                    <span class="section__subtitle">The visionaries behind SR Elite</span>
+                    <p class="section__subtitle">The visionaries behind SR Elite Child Development &amp; Therapy Center</p>
                 </div>
 
                 <div class="team__container">
-
-                    <!-- Main Founder (Center) -->
-                    <div class="team__card team__card--main">
+                    <!-- Main Founder (Center on Desktop) -->
+                    <article class="team__card team__card--main reveal">
+                        <span class="team__ribbon"><i class="ri-star-fill"></i> Lead Psychologist</span>
                         <div class="team__img-box">
-                            <img src="assets/img/riya_photo.jpeg" alt="Psy. Riya Londhe" class="team__img">
+                            <img src="assets/img/riya_photo.jpeg" alt="Psy. Riya Londhe" class="team__img"
+                                loading="lazy">
                         </div>
                         <div class="team__info">
                             <h3 class="team__name">Psy. Riya Londhe</h3>
-                            <span class="team__role">Founder & Psychologist, Therapist</span>
+                            <span class="team__role">Founder &amp; Psychologist, Therapist</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Co-Founder 1 (Left) -->
-                    <div class="team__card team__card--sub team__card--left">
+                    <!-- Co-Founder 1 (Left on Desktop) -->
+                    <article class="team__card team__card--sub team__card--left reveal">
                         <div class="team__img-box">
-                            <img src="assets/img/suryajeet_photo.png" alt="Suryajeet Londhe" class="team__img">
+                            <img src="assets/img/suryajeet_photo.png" alt="Suryajeet Londhe" class="team__img"
+                                loading="lazy">
                         </div>
                         <div class="team__info">
                             <h3 class="team__name">Suryajeet Londhe</h3>
                             <span class="team__role">Co-Founder</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Co-Founder 2 (Right) -->
-                    <div class="team__card team__card--sub team__card--right">
+                    <!-- Co-Founder 2 (Right on Desktop) -->
+                    <article class="team__card team__card--sub team__card--right reveal">
                         <div class="team__img-box">
-                            <img src="assets/img/apeksha_photo.png" alt="Apeksha Atole" class="team__img">
+                            <img src="assets/img/apeksha_photo.png" alt="Apeksha (Bagade) Atole" class="team__img"
+                                loading="lazy">
                         </div>
                         <div class="team__info">
                             <h3 class="team__name">Apeksha (Bagade) Atole</h3>
                             <span class="team__role">Co-Founder</span>
                         </div>
-                    </div>
-
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="services" class="section services">
-            <div class="container">
-                <div class="section__header">
-                    <h2 class="section__title">Therapeutic Services</h2>
-                    <span class="section__subtitle">Tailored care for every stage of life</span>
-                </div>
-
-                <div class="services__grid">
-                    <div class="service__card">
-                        <div class="service__icon-wrapper">
-                            <i class="ri-parent-fill"></i>
-                        </div>
-                        <h3 class="service__title">Parenting Coaching</h3>
-                        <p class="service__desc">Empowering parents with effective, communication-based strategies to
-                            navigate behavioral challenges and build stronger family bonds.</p>
-                    </div>
-
-                    <div class="service__card">
-                        <div class="service__icon-wrapper">
-                            <i class="ri-mind-map"></i>
-                        </div>
-                        <h3 class="service__title">Behavior Specialization</h3>
-                        <p class="service__desc">Targeted interventions and specialized plans to address complex
-                            behavioral issues in children, adolescents, and neurodivergent individuals.</p>
-                    </div>
-
-                    <div class="service__card">
-                        <div class="service__icon-wrapper">
-                            <i class="ri-user-smile-fill"></i>
-                        </div>
-                        <h3 class="service__title">Child & Play Therapy</h3>
-                        <p class="service__desc">A gentle, engaging approach helping children express emotions, process
-                            trauma, and learn self-regulation through guided play.</p>
-                    </div>
-
-                    <div class="service__card">
-                        <div class="service__icon-wrapper">
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-                        <h3 class="service__title">Adult Psychotherapy</h3>
-                        <p class="service__desc">One-on-one sessions addressing depression, trauma, career stress, and
-                            relationship issues to restore mental clarity and peace.</p>
-                    </div>
-
-                    <div class="service__card">
-                        <div class="service__icon-wrapper">
-                            <i class="ri-leaf-fill"></i>
-                        </div>
-                        <h3 class="service__title">Anxiety Management</h3>
-                        <p class="service__desc">Learn grounding techniques and cognitive restructuring to overcome
-                            panic attacks, social anxiety, and generalized stress.</p>
-                    </div>
-
-                    <div class="service__card">
-                        <div class="service__icon-wrapper">
-                            <i class="ri-group-fill"></i>
-                        </div>
-                        <h3 class="service__title">Couples & Family Therapy</h3>
-                        <p class="service__desc">Facilitating healthy dialogue and conflict resolution to rebuild trust
-                            and intimacy within relationships.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        <!--==================== TESTIMONIALS ====================-->
         <section id="testimonials" class="section testimonials">
             <div class="container">
-                <div class="section__header">
+                <div class="section__header reveal">
+                    <span class="section__eyebrow section__eyebrow--coral">
+                        <i class="ri-chat-heart-line"></i> Family Voices
+                    </span>
                     <h2 class="section__title">Client Success Stories</h2>
-                    <span class="section__subtitle">Anonymous feedback from those we've helped</span>
+                    <p class="section__subtitle">Anonymous feedback from families and individuals we've helped</p>
                 </div>
 
-                <!-- Swiper Container -->
-                <div class="swiper testimonial-swiper">
-                    <div class="swiper-wrapper">
+                <div class="testimonial-wrapper reveal">
+                    <div class="swiper testimonial-swiper">
+                        <div class="swiper-wrapper">
 
-                        <!-- Slide 1 -->
-                        <div class="swiper-slide review-card">
-                            <div class="review-header">
-                                <div class="review-avatar"><i class="ri-user-4-fill"></i></div>
-                                <div class="review-info">
-                                    <h3 class="review-name">Parent of a 7-year-old</h3>
-                                    <div class="review-stars">
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide">
+                                <article class="review-card review-card--peach">
+                                    <div class="review-stars" aria-label="5 out of 5 stars">
                                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                             class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                             class="fa-solid fa-star"></i>
                                     </div>
-                                </div>
+                                    <p class="review-text">"The parenting coaching sessions completely changed our home
+                                        dynamic. We finally have tools to manage tantrums without losing our cool. Truly
+                                        grateful!"</p>
+                                    <div class="review-footer">
+                                        <div class="review-avatar review-avatar--peach"><i class="ri-user-4-fill"></i>
+                                        </div>
+                                        <div class="review-info">
+                                            <h3 class="review-name">Parent of a 7-year-old</h3>
+                                            <span class="review-meta">Parenting Coaching</span>
+                                        </div>
+                                    </div>
+                                    <i class="ri-double-quotes-r review-quote" aria-hidden="true"></i>
+                                </article>
                             </div>
-                            <p class="review-text">"The parenting coaching sessions completely changed our home dynamic.
-                                We finally have tools to manage tantrums without losing our cool. Truly grateful!"</p>
-                            <i class="ri-double-quotes-r review-icon"></i>
-                        </div>
 
-                        <!-- Slide 2 -->
-                        <div class="swiper-slide review-card">
-                            <div class="review-header">
-                                <div class="review-avatar"><i class="ri-user-smile-fill"></i></div>
-                                <div class="review-info">
-                                    <h3 class="review-name">Young Adult Professional</h3>
-                                    <div class="review-stars">
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide">
+                                <article class="review-card review-card--teal">
+                                    <div class="review-stars" aria-label="5 out of 5 stars">
                                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                             class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                             class="fa-solid fa-star"></i>
                                     </div>
-                                </div>
+                                    <p class="review-text">"Therapy provided me with a safe space to untangle my
+                                        anxiety. Riya's approach is warm, patient, and incredibly insightful. I feel
+                                        like myself again."</p>
+                                    <div class="review-footer">
+                                        <div class="review-avatar review-avatar--teal"><i
+                                                class="ri-user-smile-fill"></i></div>
+                                        <div class="review-info">
+                                            <h3 class="review-name">Young Adult Professional</h3>
+                                            <span class="review-meta">Anxiety &amp; Psychotherapy</span>
+                                        </div>
+                                    </div>
+                                    <i class="ri-double-quotes-r review-quote" aria-hidden="true"></i>
+                                </article>
                             </div>
-                            <p class="review-text">"Therapy provided me with a safe space to untangle my anxiety. Riya's
-                                approach is warm, patient, and incredibly insightful. I feel like myself again."</p>
-                            <i class="ri-double-quotes-r review-icon"></i>
-                        </div>
 
-                        <!-- Slide 3 -->
-                        <div class="swiper-slide review-card">
-                            <div class="review-header">
-                                <div class="review-avatar"><i class="ri-group-fill"></i></div>
-                                <div class="review-info">
-                                    <h3 class="review-name">Family Counseling Client</h3>
-                                    <div class="review-stars">
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide">
+                                <article class="review-card review-card--sun">
+                                    <div class="review-stars" aria-label="4.5 out of 5 stars">
                                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                             class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                             class="fa-solid fa-star-half-stroke"></i>
                                     </div>
-                                </div>
+                                    <p class="review-text">"The behavioral specialization techniques we learned for our
+                                        teenage son were a lifesaver. We now understand him better and communicate
+                                        effectively."</p>
+                                    <div class="review-footer">
+                                        <div class="review-avatar review-avatar--sun"><i class="ri-group-fill"></i>
+                                        </div>
+                                        <div class="review-info">
+                                            <h3 class="review-name">Family Counseling Client</h3>
+                                            <span class="review-meta">Behavior Specialization</span>
+                                        </div>
+                                    </div>
+                                    <i class="ri-double-quotes-r review-quote" aria-hidden="true"></i>
+                                </article>
                             </div>
-                            <p class="review-text">"The behavioral specialization techniques we learned for our teenage
-                                son were a lifesaver. We now understand him better and communicate effectively."</p>
-                            <i class="ri-double-quotes-r review-icon"></i>
+
                         </div>
 
+                        <div class="testimonial-controls">
+                            <button type="button" class="swiper-nav-btn testimonial-prev" aria-label="Previous story">
+                                <i class="ri-arrow-left-s-line"></i>
+                            </button>
+                            <div class="swiper-pagination"></div>
+                            <button type="button" class="swiper-nav-btn testimonial-next" aria-label="Next story">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </button>
+                        </div>
                     </div>
-                    <!-- Add Pagination Dots -->
-                    <div class="swiper-pagination"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Copy this and paste it ABOVE the <section id="contact"> -->
+        <!--==================== LOCATION ====================-->
         <section id="location" class="section location">
             <div class="container">
-                <div class="section__header">
+                <div class="section__header reveal">
+                    <span class="section__eyebrow section__eyebrow--teal">
+                        <i class="ri-map-pin-2-line"></i> Find Us in Baramati
+                    </span>
                     <h2 class="section__title">Visit the Clinic</h2>
-                    <span class="section__subtitle">We are here to help</span>
+                    <p class="section__subtitle">A calm, welcoming space designed for children and families</p>
                 </div>
 
-                <div class="d-grid location__wrapper">
-                    <!-- Left Side: The Map -->
-                    <div class="location__map-container">
-                        <!-- We use the established building location (Spine Care) to guarantee the pin is accurate
-                        src="https://maps.app.goo.gl/65mMD2whKCdFMxtk6"-->
-                        <iframe
-                                src="https://maps.google.com/maps?q=SR+Elite+Child+Development+and+Therapy+Center+Baramati&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                                width="100%"
-                                height="450"
-                                style="border:0;"
-                                allowfullscreen=""
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade">
+                <div class="location__wrapper">
+                    <div class="location__map-container reveal">
+                        <iframe title="SR Elite Child Development and Therapy Center Map"
+                            src="https://maps.google.com/maps?q=SR+Elite+Child+Development+and+Therapy+Center+Baramati&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
                     </div>
 
-                    <!-- Right Side: Decorated Address Card -->
-                    <div class="location__info">
+                    <div class="location__info reveal">
                         <div class="location__info-card">
                             <h3 class="location__info-title">Clinic Details</h3>
 
                             <ul class="location__list">
                                 <li class="location__item">
-                                    <div class="location__icon-box">
+                                    <div class="location__icon-box location__icon-box--coral">
                                         <i class="ri-map-pin-line"></i>
                                     </div>
                                     <div>
                                         <span class="location__label">Address</span>
-                                        <!-- The website text correctly shows your clinic's name -->
-
                                         <p class="location__text">SR Elite Child Development and Therapy
-                                            Center,<br>4th Floor, Mahalaxmi Heights, Indapur Rd, <br>opp. near Indian Oil Petrol Pump,
-                                            <br>Baramati, Maharashtra 413102</p>
+                                            Center,<br>4th Floor, Mahalaxmi Heights, Indapur Rd,<br>opp. near Indian Oil
+                                            Petrol Pump,<br>Baramati, Maharashtra 413102</p>
                                     </div>
                                 </li>
 
                                 <li class="location__item">
-                                    <div class="location__icon-box">
+                                    <div class="location__icon-box location__icon-box--sun">
                                         <i class="ri-time-line"></i>
                                     </div>
                                     <div>
                                         <span class="location__label">Working Hours</span>
-                                        <p class="location__text">Mon - Fri: 10:00 AM - 6:00 PM<br>Sat: 10:00 AM - 3:00 PM  <br>
-                                            Sunday: Closed</p>
+                                        <p class="location__text">Mon – Fri: 10:00 AM – 6:00 PM<br>Sat: 10:00 AM – 3:00
+                                            PM<br>Sunday: Closed</p>
                                     </div>
                                 </li>
 
                                 <li class="location__item">
-                                    <div class="location__icon-box">
+                                    <div class="location__icon-box location__icon-box--teal">
                                         <i class="ri-phone-line"></i>
                                     </div>
                                     <div>
                                         <span class="location__label">Contact</span>
-                                        <p class="location__text">+91 9322513391</p>
+                                        <p class="location__text">
+                                            <a href="tel:+919322513391" class="location__link">+91 9322513391</a><br>
+                                            <a href="mailto:srelitechilddevelopmentcenter@gmail.com"
+                                                class="location__link location__link--email">srelitechilddevelopmentcenter@gmail.com</a>
+                                        </p>
                                     </div>
                                 </li>
                             </ul>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=SR+Elite+Child+Development+and+Therapy+Center+Baramati"
+                                target="_blank" rel="noopener noreferrer" class="btn btn--outline location__cta">
+                                <i class="ri-navigation-line"></i> Get Directions
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!--==================== BOOKING & CONTACT ====================-->
         <section id="contact" class="section contact">
             <div class="container">
-                <div class="d-grid contact__wrapper">
-                    <div class="contact__content">
+                <div class="contact__wrapper">
+                    <div class="contact__content reveal">
+                        <span class="section__eyebrow section__eyebrow--coral">
+                            <i class="ri-calendar-heart-line"></i> Start Today
+                        </span>
                         <h2 class="contact__title">Take the First Step Towards Wellness</h2>
                         <p class="contact__description">
                             Mental health is a journey, and you don't have to walk it alone. Whether you're seeking
                             guidance for your child or therapy for yourself, reach out today to schedule a confidential
                             consultation.
                         </p>
-                        <div class="contact__btn-box">
-                            <a href="https://walink.me/9qu2ko" target="_blank" class="btn btn--primary">
-                                WhatsApp Me <i class="fa-brands fa-whatsapp"></i>
+
+                        <div class="contact__actions">
+                            <a href="https://walink.me/9qu2ko" target="_blank" rel="noopener noreferrer"
+                                class="btn btn--whatsapp">
+                                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                            </a>
+                            <a href="tel:+919322513391" class="btn btn--outline">
+                                <i class="ri-phone-fill"></i> Call Clinic
                             </a>
                         </div>
+
+                        <div class="contact__qr-card">
+                            <div class="contact__qr-img-wrap">
+                                <img src="assets/img/walink-me-9qu2ko-qr.png"
+                                    alt="WhatsApp QR code for SR Elite Clinic" class="contact__qr-img" loading="lazy">
+                            </div>
+                            <div class="contact__qr-info">
+                                <strong>Scan to message us directly</strong>
+                                <span>Quick replies during clinic hours for appointments &amp; queries.</span>
+                            </div>
+                        </div>
+
+                        <p class="contact__note">
+                            <i class="ri-lock-2-line"></i> 100% confidential &amp; welcoming consultations
+                        </p>
                     </div>
 
-                    <div class="contact__form-container">
-                        <div class="window-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
+                    <div class="contact__form-container reveal">
+                        <div class="booking-header">
+                            <div class="booking-header__icon"><i class="ri-calendar-check-fill"></i></div>
+                            <div>
+                                <h3 class="booking-header__title">Book an Appointment</h3>
+                                <p class="booking-header__subtitle">Fill out this quick form and we'll get in touch</p>
+                            </div>
                         </div>
                         <div class="form-wrapper">
-                            <div class="form-title">BOOK AN APPOINTMENT</div>
-                            <iframe
+                            <iframe title="SR Elite Appointment Booking Form"
                                 src="https://docs.google.com/forms/d/e/1FAIpQLSdC7qdig9Lm9HG9toQVBegnRd9QEQbPMXAdNnyZDAUnc10H4A/viewform?usp=publish-editor"
-                                width="100%" height="500" frameborder="0" marginheight="0"
+                                width="100%" height="560" frameborder="0" marginheight="0"
                                 marginwidth="0">Loading…</iframe>
                         </div>
                     </div>
@@ -449,40 +721,90 @@
 
     </main>
 
+    <!--==================== FOOTER ====================-->
     <footer id="footer" class="footer">
+        <div class="wave-divider wave-divider--footer" aria-hidden="true">
+            <svg viewBox="0 0 1440 70" fill="none" preserveAspectRatio="none">
+                <path d="M0,36 C360,80 720,0 1080,40 C1260,60 1380,26 1440,30 L1440,70 L0,70 Z" fill="#284650" />
+            </svg>
+        </div>
+
         <div class="container">
-            <div class="footer__wrapper">
-                <div class="footer__content">
-                    <h4 class="footer__title">Connect & Grow</h4>
+            <div class="footer__grid">
+                <div class="footer__brand-col">
+                    <div class="footer__logo-card">
+                        <img src="assets/img/logo.png" alt="SR Elite Child Development Centre" class="footer__logo">
+                    </div>
+                    <p class="footer__tagline">A safe, joyful, and compassionate space for child development, parenting
+                        support, and psychological wellness in Baramati.</p>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__heading">Explore</h4>
+                    <ul class="footer__links">
+                        <li><a href="#about">Meet Riya</a></li>
+                        <li><a href="#services">Therapeutic Services</a></li>
+                        <li><a href="#approach">How It Works</a></li>
+                        <li><a href="#team">Our Founders</a></li>
+                        <li><a href="#testimonials">Client Stories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__heading">Clinic Info</h4>
+                    <ul class="footer__contact-list">
+                        <li><i class="ri-map-pin-line"></i> <span>4th Floor, Mahalaxmi Heights, Indapur Rd, Baramati</span></li>
+                        <li><i class="ri-time-line"></i> <span>Mon–Fri: 10 AM – 6 PM · Sat: 10 AM – 3 PM</span></li>
+                        <li><i class="ri-phone-line"></i> <a href="tel:+919322513391">+91 9322513391</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__heading">Connect &amp; Grow</h4>
                     <ul class="footer__social-list">
-                        <li class="footer__social-item">
-                            <a href="mailto:srelitechilddevelopmentcenter@gmail.com" target="_blank" class="footer__social-link">
+                        <li>
+                            <a href="mailto:srelitechilddevelopmentcenter@gmail.com" target="_blank"
+                                rel="noopener noreferrer" class="footer__social-link" aria-label="Email SR Elite">
                                 <i class="fa-regular fa-envelope"></i>
                             </a>
                         </li>
-                        <li class="footer__social-item">
-                            <a href="https://walink.me/9qu2ko" target="_blank" class="footer__social-link">
+                        <li>
+                            <a href="https://walink.me/9qu2ko" target="_blank" rel="noopener noreferrer"
+                                class="footer__social-link" aria-label="WhatsApp SR Elite">
                                 <i class="fa-brands fa-whatsapp"></i>
                             </a>
                         </li>
-                        <li class="footer__social-item">
-                            <a href="https://www.instagram.com/srelite_therapy_center/" target="_blank" class="footer__social-link">
+                        <li>
+                            <a href="https://www.instagram.com/srelite_therapy_center/" target="_blank"
+                                rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram SR Elite">
                                 <i class="fa-brands fa-instagram"></i>
                             </a>
                         </li>
-                        <li class="footer__social-item">
-                            <a href="https://www.linkedin.com/in/riya-bagade-560a6b234/" target="_blank" class="footer__social-link">
+                        <li>
+                            <a href="https://www.linkedin.com/in/riya-bagade-560a6b234/" target="_blank"
+                                rel="noopener noreferrer" class="footer__social-link"
+                                aria-label="LinkedIn Riya Suryajeet Londhe">
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </a>
                         </li>
                     </ul>
                 </div>
             </div>
-            <p class="footer__copyright">&copy; <span id="year"></span> Riya Suryajeet Londhe. All Rights Reserved</p>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; <span id="year"></span> SR Elite Child Development &amp; Therapy
+                    Center · Riya Suryajeet Londhe. All Rights Reserved.</p>
+            </div>
         </div>
     </footer>
 
-    <script src="https://unpkg.com/scrollreveal"></script>
+    <!-- Floating WhatsApp quick chat button -->
+    <a href="https://walink.me/9qu2ko" target="_blank" rel="noopener noreferrer" class="floating-wa"
+        aria-label="Chat with SR Elite on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="floating-wa__label">Chat with us</span>
+    </a>
+
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
     <script src="assets/js/main.js"></script>

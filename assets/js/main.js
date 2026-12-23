@@ -1,37 +1,78 @@
-/*==================== SHOW MENU (Mobile) ====================*/
-const navMenu = document.getElementById('nav-menu'),
-  navToggle = document.getElementById('nav-toggle'),
-  navLinks = document.querySelectorAll('.nav__link');
+/*==================== MOBILE NAVIGATION ====================*/
+const navMenu = document.getElementById('nav-menu');
+const navToggle = document.getElementById('nav-toggle');
+const navToggleIcon = document.getElementById('nav-toggle-icon');
+const navBackdrop = document.getElementById('nav-backdrop');
+const navLinks = document.querySelectorAll('.nav__menu a');
 
-if (navToggle) {
-  navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('nav__menu--open');
-    changeIcon();
-  });
-}
-
-const linkAction = () => {
-  const navMenu = document.getElementById('nav-menu');
-  navMenu.classList.remove('nav__menu--open');
-  changeIcon();
-}
-navLinks.forEach(n => n.addEventListener('click', linkAction));
-
-function changeIcon() {
-  if (navMenu.classList.contains("nav__menu--open")) {
-    navToggle.classList.replace("ri-menu-3-line", "ri-close-line");
-  } else {
-    navToggle.classList.replace("ri-close-line", "ri-menu-3-line");
+function setMenuState(isOpen) {
+  if (!navMenu || !navToggle) return;
+  navMenu.classList.toggle('nav__menu--open', isOpen);
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  document.body.classList.toggle('nav-locked', isOpen);
+  if (navBackdrop) {
+    navBackdrop.classList.toggle('is-open', isOpen);
+  }
+  if (navToggleIcon) {
+    navToggleIcon.classList.toggle('ri-menu-3-line', !isOpen);
+    navToggleIcon.classList.toggle('ri-close-line', isOpen);
   }
 }
 
-/*==================== CHANGE BACKGROUND HEADER ====================*/
-function scrollHeader() {
-  const header = document.getElementById('header');
-  if (this.scrollY >= 50) header.classList.add('header--scroll');
-  else header.classList.remove('header--scroll');
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navMenu.classList.contains('nav__menu--open');
+    setMenuState(!isOpen);
+  });
 }
-window.addEventListener('scroll', scrollHeader);
+
+if (navBackdrop) {
+  navBackdrop.addEventListener('click', () => setMenuState(false));
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => setMenuState(false));
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navMenu?.classList.contains('nav__menu--open')) {
+    setMenuState(false);
+  }
+});
+
+/*==================== STICKY HEADER SCROLL STYLE ====================*/
+const header = document.getElementById('header');
+function onScrollHeader() {
+  if (!header) return;
+  header.classList.toggle('header--scroll', window.scrollY >= 40);
+}
+window.addEventListener('scroll', onScrollHeader, { passive: true });
+onScrollHeader();
+
+/*==================== ACTIVE NAV LINK ON SCROLL ====================*/
+const sections = document.querySelectorAll('section[id]');
+const sectionLinks = document.querySelectorAll('.nav__link');
+
+function updateActiveLink() {
+  const scrollPos = window.scrollY + 140;
+  let currentId = 'hero';
+
+  sections.forEach((section) => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    if (scrollPos >= top && scrollPos < top + height) {
+      currentId = section.getAttribute('id');
+    }
+  });
+
+  sectionLinks.forEach((link) => {
+    const href = link.getAttribute('href');
+    link.classList.toggle('active-link', href === `#${currentId}`);
+  });
+}
+
+window.addEventListener('scroll', updateActiveLink, { passive: true });
+updateActiveLink();
 
 /*==================== CURRENT YEAR ====================*/
 const yearSpan = document.getElementById('year');
@@ -39,64 +80,90 @@ if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
 
-/*==================== SCROLL REVEAL ANIMATION ====================*/
-const sr = ScrollReveal({
-  origin: 'top',
-  distance: '60px',
-  duration: 2500,
-  delay: 400,
-  reset: true
+/*==================== SERVICE PROGRAM FILTER TABS ====================*/
+const filterTabs = document.querySelectorAll('.filter-tab');
+const serviceCards = document.querySelectorAll('.service-card');
+
+filterTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const selected = tab.dataset.filter;
+
+    filterTabs.forEach((t) => {
+      const isSelected = t === tab;
+      t.classList.toggle('is-active', isSelected);
+      t.setAttribute('aria-selected', String(isSelected));
+    });
+
+    serviceCards.forEach((card) => {
+      const categories = (card.dataset.category || '').split(' ');
+      const matches = selected === 'all' || categories.includes(selected);
+      card.classList.toggle('is-hidden', !matches);
+      if (matches) {
+        card.classList.add('is-visible');
+      }
+    });
+  });
 });
 
-// Hero Reveal
-sr.reveal('.hero-banner__content', { origin: 'right' });
-sr.reveal('.hero-banner__image-box', { origin: 'left', delay: 400 });
+/*==================== SMOOTH SCROLL REVEAL (ONCE) ====================*/
+const revealElements = document.querySelectorAll('.reveal');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// About
-sr.reveal('.about__content', { origin: 'left' });
-sr.reveal('.skills__content', { interval: 200, origin: 'bottom' });
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  revealElements.forEach((el) => el.classList.add('is-visible'));
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
 
-// Services
-sr.reveal('.section__header');
-sr.reveal('.service__card', { interval: 100, distance: '40px' });
-
-// Location Map
-sr.reveal('.location__map-container', { origin: 'left', delay: 200 });
-sr.reveal('.location__info', { origin: 'right', delay: 300 });
-
-// Founders Team
-// Reveal the entire row together
-sr.reveal('.team__card', { origin: 'bottom', distance: '40px', interval: 150 });
-
-// Contact & Footer
-sr.reveal('.contact__content', { origin: 'left' });
-sr.reveal('.contact__form-container', { origin: 'right' });
-sr.reveal('.footer__content', { origin: 'bottom', delay: 200 });
-
+  revealElements.forEach((el, index) => {
+    // Tiny staggered delay for sibling cards inside the same grid
+    if (el.parentElement && el.parentElement.children.length > 1) {
+      const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+      const delay = Math.min(siblingIndex * 70, 280);
+      el.style.transitionDelay = `${delay}ms`;
+    }
+    revealObserver.observe(el);
+  });
+}
 
 /*==================== SWIPER TESTIMONIAL SLIDER ====================*/
-let testimonialSwiper = new Swiper(".testimonial-swiper", {
-  loop: true,
-  grabCursor: true,
-  spaceBetween: 30,
-
-  // Shows the dots at the bottom
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-    dynamicBullets: true,
-  },
-
-  // Responsive breakpoints
-  breakpoints: {
-    0: {
-      slidesPerView: 1, // 1 slide on mobile
+if (typeof Swiper !== 'undefined') {
+  new Swiper('.testimonial-swiper', {
+    loop: true,
+    grabCursor: true,
+    spaceBetween: 26,
+    autoplay: {
+      delay: 5500,
+      disableOnInteraction: true,
+      pauseOnMouseEnter: true,
     },
-    768: {
-      slidesPerView: 2, // 2 slides on tablets
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
     },
-    1024: {
-      slidesPerView: 3, // 3 slides on large screens
+    navigation: {
+      nextEl: '.testimonial-next',
+      prevEl: '.testimonial-prev',
     },
-  },
-});
+    breakpoints: {
+      0: {
+        slidesPerView: 1,
+      },
+      768: {
+        slidesPerView: 2,
+      },
+      1080: {
+        slidesPerView: 3,
+      },
+    },
+  });
+}
