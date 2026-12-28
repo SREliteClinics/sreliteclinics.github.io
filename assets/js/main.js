@@ -142,14 +142,21 @@ async function shareAppQR(btn) {
   const shareUrl = 'https://sreliteclinics.github.io/download.html#download-now';
   const shareTitle = 'SR Elite Clinic Android App';
   const shareText =
-    'Scan this QR code or open the link to download the SR Elite Child Development & Therapy Center Android App: ' +
-    shareUrl;
+    'SR Elite Child Development & Therapy Center App\n\n' +
+    'Download Now (Direct Link):\n' +
+    shareUrl +
+    '\n\nOr scan the attached QR code to open the Download page.';
 
   const originalHtml = btn ? btn.innerHTML : '';
   if (btn) btn.disabled = true;
 
   try {
-    // 1. Best experience: share the actual QR image file via native Share Sheet (Android / iOS)
+    // Always copy the Download Now link as well so it's ready to paste in any app (e.g. Instagram DMs)
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+
+    // 1. Best experience: share QR image + clickable Download Now link via native Share Sheet
     const resp = await fetch(qrUrl);
     const blob = await resp.blob();
     const file = new File([blob], 'sr-elite-app-qr.png', { type: 'image/png' });
@@ -158,12 +165,13 @@ async function shareAppQR(btn) {
       await navigator.share({
         title: shareTitle,
         text: shareText,
+        url: shareUrl,
         files: [file],
       });
       return;
     }
 
-    // 2. Fallback: share link via native Share Sheet without file
+    // 2. Fallback: share link + text via native Share Sheet without file
     if (navigator.share) {
       await navigator.share({
         title: shareTitle,
@@ -173,10 +181,7 @@ async function shareAppQR(btn) {
       return;
     }
 
-    // 3. Desktop fallback: copy link + download QR image so user can attach anywhere
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(shareUrl);
-    }
+    // 3. Desktop fallback: save QR image + copy link
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'sr-elite-app-qr.png';
@@ -184,7 +189,7 @@ async function shareAppQR(btn) {
     a.click();
     a.remove();
     if (btn) {
-      btn.innerHTML = '<i class="ri-check-line"></i> Saved & Copied!';
+      btn.innerHTML = '<i class="ri-check-line"></i> QR & Link Ready!';
       setTimeout(() => {
         btn.innerHTML = originalHtml;
       }, 2500);
