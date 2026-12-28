@@ -1968,6 +1968,121 @@ button:focus-visible {
 }
 
 /*==================== FLOATING ACTION STACK (APP + WHATSAPP) ====================*/
+.contact__app-card {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    background: linear-gradient(135deg, #21343e 0%, #315a64 100%);
+    color: var(--bg-white);
+    padding: 1.6rem 1.8rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(230, 185, 94, 0.48);
+    margin-top: 1.6rem;
+    box-shadow: 0 10px 26px rgba(33, 52, 62, 0.16);
+}
+
+.contact__app-qr-wrap {
+    width: 8.6rem;
+    height: 8.6rem;
+    padding: 0.55rem;
+    border-radius: 1.2rem;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.contact__app-qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.contact__app-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.contact__app-info strong {
+    font-family: var(--ff-heading);
+    font-size: 1.58rem;
+    color: var(--bg-white);
+}
+
+.contact__app-info span {
+    font-size: 1.28rem;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.4;
+}
+
+.contact__app-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex-shrink: 0;
+}
+
+.btn--app-download {
+    background: #e6b95e;
+    color: #21343e;
+    font-weight: 800;
+    padding: 0.95rem 1.6rem;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: var(--transition);
+    justify-content: center;
+}
+
+.btn--app-download:hover {
+    background: #f0ca7d;
+    transform: translateY(-2px);
+}
+
+.btn--app-share {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: var(--ff-heading);
+    font-size: 1.38rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: var(--transition);
+}
+
+.btn--app-share:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
+}
+
+@media screen and (max-width: 768px) {
+    .contact__app-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact__app-btns {
+        width: 100%;
+    }
+
+    .btn--app-download,
+    .btn--app-share {
+        width: 100%;
+    }
+}
+
 .floating-actions {
     position: fixed;
     right: 2.2rem;

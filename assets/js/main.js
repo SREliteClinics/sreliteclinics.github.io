@@ -136,6 +136,74 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
   });
 }
 
+/*==================== SHARE APP QR CODE (WHATSAPP, INSTA, MAIL, ETC.) ====================*/
+async function shareAppQR(btn) {
+  const qrUrl = 'assets/img/sr-elite-app-qr.png';
+  const shareUrl = 'https://sreliteclinics.github.io/download.html#download-now';
+  const shareTitle = 'SR Elite Clinic Android App';
+  const shareText =
+    'Scan this QR code or open the link to download the SR Elite Child Development & Therapy Center Android App: ' +
+    shareUrl;
+
+  const originalHtml = btn ? btn.innerHTML : '';
+  if (btn) btn.disabled = true;
+
+  try {
+    // 1. Best experience: share the actual QR image file via native Share Sheet (Android / iOS)
+    const resp = await fetch(qrUrl);
+    const blob = await resp.blob();
+    const file = new File([blob], 'sr-elite-app-qr.png', { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: shareTitle,
+        text: shareText,
+        files: [file],
+      });
+      return;
+    }
+
+    // 2. Fallback: share link via native Share Sheet without file
+    if (navigator.share) {
+      await navigator.share({
+        title: shareTitle,
+        text: shareText,
+        url: shareUrl,
+      });
+      return;
+    }
+
+    // 3. Desktop fallback: copy link + download QR image so user can attach anywhere
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareUrl);
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sr-elite-app-qr.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (btn) {
+      btn.innerHTML = '<i class="ri-check-line"></i> Saved & Copied!';
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+      }, 2500);
+    }
+  } catch (err) {
+    // User cancelled share sheet — ignore quietly
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+document.querySelectorAll('[data-share-qr]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    shareAppQR(btn);
+  });
+});
+
 /*==================== SWIPER TESTIMONIAL SLIDER ====================*/
 if (typeof Swiper !== 'undefined') {
   new Swiper('.testimonial-swiper', {
