@@ -1926,7 +1926,11 @@ button:focus-visible {
 .footer__bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     padding-top: 2.2rem;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
 }
 
 .footer__copyright {
@@ -1934,12 +1938,107 @@ button:focus-visible {
     color: rgba(255, 255, 255, 0.68);
 }
 
-/*==================== FLOATING WHATSAPP ====================*/
-.floating-wa {
+.footer__legal {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.38rem;
+}
+
+.footer__legal a {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.footer__legal a:hover {
+    color: var(--sun);
+}
+
+.footer__legal-sep {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+@media screen and (max-width: 768px) {
+    .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/*==================== FLOATING ACTION STACK (APP + WHATSAPP) ====================*/
+.floating-actions {
     position: fixed;
     right: 2.2rem;
     bottom: 2.2rem;
     z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.1rem;
+}
+
+.floating-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.25rem 2.1rem;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #21343e 0%, #3e7c7e 100%);
+    color: var(--bg-white);
+    font-family: var(--ff-heading);
+    font-size: 1.48rem;
+    font-weight: 700;
+    border: 2px solid rgba(230, 185, 94, 0.72);
+    box-shadow: 0 14px 30px rgba(33, 52, 62, 0.34);
+    transition: var(--transition);
+    animation: appPulse 3.2s ease-in-out infinite;
+}
+
+.floating-app i {
+    font-size: 2.2rem;
+    color: #e6b95e;
+}
+
+.floating-app:hover {
+    background: linear-gradient(135deg, #3e7c7e 0%, #21343e 100%);
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 18px 34px rgba(33, 52, 62, 0.42);
+}
+
+@keyframes appPulse {
+    0%, 100% { box-shadow: 0 12px 26px rgba(33, 52, 62, 0.30), 0 0 0 0 rgba(230, 185, 94, 0.38); }
+    50% { box-shadow: 0 16px 32px rgba(33, 52, 62, 0.38), 0 0 0 8px rgba(230, 185, 94, 0); }
+}
+
+/*==================== SITE-WIDE FLOATING STARS ====================*/
+.site-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.site-star {
+    position: absolute;
+    opacity: 0.32;
+}
+
+.site-star--1 { width: 22px; top: 12%; left: 4%; animation: starFloatA 8s ease-in-out infinite, starTwinkle 4.5s ease-in-out infinite; }
+.site-star--2 { width: 16px; top: 24%; right: 6%; animation: starFloatB 9.5s ease-in-out infinite, starTwinkle 5.2s ease-in-out infinite 1s; }
+.site-star--3 { width: 26px; top: 38%; left: 2%; animation: starFloatB 10.5s ease-in-out infinite, starTwinkle 6s ease-in-out infinite 0.5s; }
+.site-star--4 { width: 18px; top: 52%; right: 3%; animation: starFloatA 7.5s ease-in-out infinite, starTwinkle 4s ease-in-out infinite 1.4s; }
+.site-star--5 { width: 20px; top: 68%; left: 5%; animation: starFloatA 11s ease-in-out infinite, starTwinkle 5.6s ease-in-out infinite 0.8s; }
+.site-star--6 { width: 24px; top: 82%; right: 7%; animation: starFloatB 8.8s ease-in-out infinite, starTwinkle 4.8s ease-in-out infinite 1.2s; }
+.site-star--7 { width: 15px; top: 18%; left: 22%; animation: starFloatB 9s ease-in-out infinite, starTwinkle 5s ease-in-out infinite 2s; }
+.site-star--8 { width: 18px; top: 44%; right: 18%; animation: starFloatA 10s ease-in-out infinite, starTwinkle 5.4s ease-in-out infinite 0.3s; }
+.site-star--9 { width: 22px; top: 75%; left: 19%; animation: starFloatB 8.5s ease-in-out infinite, starTwinkle 4.2s ease-in-out infinite 1.8s; }
+.site-star--10 { width: 16px; top: 90%; left: 42%; animation: starFloatA 9.2s ease-in-out infinite, starTwinkle 5.8s ease-in-out infinite 0.6s; }
+
+/*==================== FLOATING WHATSAPP ====================*/
+.floating-wa {
     display: inline-flex;
     align-items: center;
     gap: 0.85rem;
@@ -2233,9 +2332,18 @@ button:focus-visible {
         text-align: center;
     }
 
+    .floating-actions {
+        right: 1.4rem;
+        bottom: 1.4rem;
+        gap: 0.9rem;
+    }
+
+    .floating-app {
+        padding: 1.05rem 1.5rem;
+        font-size: 1.32rem;
+    }
+
     .floating-wa {
-        right: 1.6rem;
-        bottom: 1.6rem;
         padding: 1.25rem;
     }
 

@@ -21,6 +21,7 @@ function setMenuState(isOpen) {
 
 if (navToggle) {
   navToggle.addEventListener('click', () => {
+    if (!navMenu) return;
     const isOpen = navMenu.classList.contains('nav__menu--open');
     setMenuState(!isOpen);
   });

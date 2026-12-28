@@ -498,11 +498,11 @@
                     <!-- Co-Founder 2 (Right on Desktop) -->
                     <article class="team__card team__card--sub team__card--right reveal">
                         <div class="team__img-box">
-                            <img src="assets/img/apeksha_photo.png" alt="Apeksha (Bagade) Atole" class="team__img"
+                            <img src="assets/img/apeksha_photo.png" alt="Apeksha Atole" class="team__img"
                                 loading="lazy">
                         </div>
                         <div class="team__info">
-                            <h3 class="team__name">Apeksha (Bagade) Atole</h3>
+                            <h3 class="team__name">Apeksha Atole</h3>
                             <span class="team__role">Co-Founder</span>
                         </div>
                     </article>
@@ -889,16 +889,43 @@
             <div class="footer__bottom">
                 <p class="footer__copyright">&copy; <span id="year"></span> SR Elite Child Development &amp; Therapy
                     Center · Riya Suryajeet Londhe. All Rights Reserved.</p>
+                <div class="footer__legal">
+                    <a href="download.html">Download App</a>
+                    <span class="footer__legal-sep" aria-hidden="true">&bull;</span>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <span class="footer__legal-sep" aria-hidden="true">&bull;</span>
+                    <a href="delete-account.html">Delete Account</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp quick chat button -->
-    <a href="https://walink.me/9qu2ko" target="_blank" rel="noopener noreferrer" class="floating-wa"
-        aria-label="Chat with SR Elite on WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span class="floating-wa__label">Chat with us</span>
-    </a>
+    <!-- Site-wide floating decorative stars (pointer-events: none) -->
+    <div class="site-stars" aria-hidden="true">
+        <svg class="site-star site-star--1" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#E6B95E"/></svg>
+        <svg class="site-star site-star--2" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#7FB7B4"/></svg>
+        <svg class="site-star site-star--3" viewBox="0 0 40 40" fill="none"><path d="M20 4C20.8 4 21.5 4.5 21.8 5.2L25.4 13.2L34 14.1C35.6 14.3 36.2 16.2 35.1 17.3L28.7 23.2L30.5 31.8C30.8 33.4 29.2 34.6 27.8 33.8L20 29.4L12.2 33.8C10.8 34.6 9.2 33.4 9.5 31.8L11.3 23.2L4.9 17.3C3.8 16.2 4.4 14.3 6 14.1L14.6 13.2L18.2 5.2C18.5 4.5 19.2 4 20 4Z" fill="#DE7E61"/></svg>
+        <svg class="site-star site-star--4" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#E6B95E"/></svg>
+        <svg class="site-star site-star--5" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#7FB7B4"/></svg>
+        <svg class="site-star site-star--6" viewBox="0 0 40 40" fill="none"><path d="M20 4C20.8 4 21.5 4.5 21.8 5.2L25.4 13.2L34 14.1C35.6 14.3 36.2 16.2 35.1 17.3L28.7 23.2L30.5 31.8C30.8 33.4 29.2 34.6 27.8 33.8L20 29.4L12.2 33.8C10.8 34.6 9.2 33.4 9.5 31.8L11.3 23.2L4.9 17.3C3.8 16.2 4.4 14.3 6 14.1L14.6 13.2L18.2 5.2C18.5 4.5 19.2 4 20 4Z" fill="#E6B95E"/></svg>
+        <svg class="site-star site-star--7" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#DE7E61"/></svg>
+        <svg class="site-star site-star--8" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#7FB7B4"/></svg>
+        <svg class="site-star site-star--9" viewBox="0 0 40 40" fill="none"><path d="M20 4C20.8 4 21.5 4.5 21.8 5.2L25.4 13.2L34 14.1C35.6 14.3 36.2 16.2 35.1 17.3L28.7 23.2L30.5 31.8C30.8 33.4 29.2 34.6 27.8 33.8L20 29.4L12.2 33.8C10.8 34.6 9.2 33.4 9.5 31.8L11.3 23.2L4.9 17.3C3.8 16.2 4.4 14.3 6 14.1L14.6 13.2L18.2 5.2C18.5 4.5 19.2 4 20 4Z" fill="#E6B95E"/></svg>
+        <svg class="site-star site-star--10" viewBox="0 0 36 36" fill="none"><path d="M18 3L21 14L32 17L21 20L18 31L15 20L4 17L15 14L18 3Z" fill="#DE7E61"/></svg>
+    </div>
+
+    <!-- Floating Action Stack: Download App + WhatsApp -->
+    <div class="floating-actions">
+        <a href="download.html" class="floating-app" aria-label="Download SR Elite Android App">
+            <i class="fa-brands fa-android"></i>
+            <span class="floating-app__label">Download App</span>
+        </a>
+        <a href="https://walink.me/9qu2ko" target="_blank" rel="noopener noreferrer" class="floating-wa"
+            aria-label="Chat with SR Elite on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="floating-wa__label">Chat with us</span>
+        </a>
+    </div>
 
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
